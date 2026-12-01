@@ -331,7 +331,7 @@
           "Newtonsoft.Json": "[13.0.4, )",
           "Newtonsoft.Json.Schema": "[4.0.2, )",
           "OneOf": "[3.0.271, )",
-          "jcamp.FluentEmail.Core": "[4.0.0, )"
+          "jcamp.FluentEmail.Core": "[4.1.0, )"
         }
       },
       "albuskavaliro.tempmaise.models": {
@@ -349,9 +349,9 @@
       },
       "jcamp.FluentEmail.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.0.0, )",
-        "resolved": "4.0.0",
-        "contentHash": "iwRyGXCRCTtlPbJnq29lY56y3XqcHz4Z01yOlAXIQblOtkS/MYOCt6jp7RuJ8HyO60u1NFZcEQA9SjAJKVGuPw=="
+        "requested": "[4.1.0, )",
+        "resolved": "4.1.0",
+        "contentHash": "UpFo0mrf08fIOLGyoQ3te+PqNpmGE0RNxpRbCVQoDTRvmWwCQ6O5vNHxx5WRiuCgXeny7Wf8gkQ7/1/XEHJqgA=="
       },
       "Microsoft.EntityFrameworkCore": {
         "type": "CentralTransitive",
