@@ -2,6 +2,7 @@ using System;
 using System.Text.Encodings.Web;
 using Fluid;
 using Fluid.Ast;
+using Fluid.Utils;
 using Fluid.Values;
 using AlbusKavaliro.TempMaiSe.Mailer;
 using AlbusKavaliro.TempMaiSe.Models;
@@ -15,11 +16,12 @@ public class PartialTagTests
     public async Task WriteToAsync_Completes_Normally_If_No_Partial_Is_Given()
     {
         // Arrange
-        LiteralExpression value = new(new StringValue(""));
-        await using StringWriter writer = new();
+        LiteralExpression value = new(StringValue.Create(""));
+        using StringWriter writer = new();
+        using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
 
         // Act
-        Completion result = await PartialTag.WriteToAsync(value, writer, NullEncoder.Default, new TemplateContext());
+        Completion result = await PartialTag.WriteToAsync(value, output, NullEncoder.Default, new TemplateContext());
 
         // Assert
         Assert.Equal(Completion.Normal, result);
@@ -29,12 +31,13 @@ public class PartialTagTests
     public async Task WriteToAsync_Completes_Normally_If_No_ServiceProvider_Is_Given()
     {
         // Arrange
-        LiteralExpression value = new(new StringValue(""));
-        await using StringWriter writer = new();
+        LiteralExpression value = new(StringValue.Create(""));
+        using StringWriter writer = new();
+        using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
         TemplateContext context = new();
 
         // Act
-        Completion result = await PartialTag.WriteToAsync(value, writer, NullEncoder.Default, context);
+        Completion result = await PartialTag.WriteToAsync(value, output, NullEncoder.Default, context);
 
         // Assert
         Assert.Equal(Completion.Normal, result);
@@ -44,8 +47,9 @@ public class PartialTagTests
     public async Task WriteToAsync_Throws_If_Partial_Is_Not_Found()
     {
         // Arrange
-        LiteralExpression value = new(new StringValue("I_DONT_EXIST"));
-        await using StringWriter writer = new();
+        LiteralExpression value = new(StringValue.Create("I_DONT_EXIST"));
+        using StringWriter writer = new();
+        using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
         Mock<IPartialRepository> partialRepository = new();
         Mock<IServiceProvider> serviceProvider = new();
         serviceProvider.Setup(s => s.GetService(typeof(IPartialRepository))).Returns(partialRepository.Object);
@@ -55,7 +59,7 @@ public class PartialTagTests
         // Act/Assert
         _ = await Assert.ThrowsAsync<ArgumentException>(async () =>
         {
-            _ = await PartialTag.WriteToAsync(value, writer, NullEncoder.Default, context).ConfigureAwait(false);
+            _ = await PartialTag.WriteToAsync(value, output, NullEncoder.Default, context).ConfigureAwait(false);
         }).ConfigureAwait(true);
     }
 }
