@@ -9,7 +9,7 @@
     <PackageVersion Include="jcamp.FluentEmail.Core" Version="5.0.0" />
     <PackageVersion Include="jcamp.FluentEmail.MailKit" Version="5.0.0" />
     <PackageVersion Include="jcamp.FluentEmail.Smtp" Version="5.0.0" />
-    <PackageVersion Include="MailKit" Version="5.0.0" />
+    <PackageVersion Include="MailKit" Version="5.1.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Newtonsoft.Json.Schema" Version="4.0.2" />
     <PackageVersion Include="NuGet.Packaging" Version="8.0.1" />
