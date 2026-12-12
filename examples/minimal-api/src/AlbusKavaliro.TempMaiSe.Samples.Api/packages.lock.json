@@ -14,27 +14,27 @@
       },
       "jcamp.FluentEmail.Core": {
         "type": "Direct",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "UpFo0mrf08fIOLGyoQ3te+PqNpmGE0RNxpRbCVQoDTRvmWwCQ6O5vNHxx5WRiuCgXeny7Wf8gkQ7/1/XEHJqgA=="
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "nXvSzClNzTn5dnzUXTpohE/sk795t8J6ND/vv60Gw6IheNsJnpEPeLRPw87lMm6tKrgcjMeeq+o/Tsk4bV30iw=="
       },
       "jcamp.FluentEmail.MailKit": {
         "type": "Direct",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "kWYZzCcpQou/ouKoOYgitRqXvlp28vALZWFE3Dv7ecut80W8wTB+U3/KIlnz9aO5/xJJF/PqRL5jDWAjuSX8qQ==",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "gShcfCpAddbmLxA3dRCt2rBNrJSdT0fbtbU5KW9M7cTqkEKGqboWxBfzQk/beTYMIoDyD7s8nMbvIWzfrb6xjQ==",
         "dependencies": {
-          "MailKit": "4.18.2",
-          "jcamp.FluentEmail.Core": "4.1.0"
+          "MailKit": "5.0.0",
+          "jcamp.FluentEmail.Core": "5.0.0"
         }
       },
       "jcamp.FluentEmail.Smtp": {
         "type": "Direct",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "lbdVizwq15FIAV/7pcxSCC62o5e2a0j2t6938ZJRFTv+dAyzVUfM04/foICVcnQlOmhxClyoSIjTbFulOluf+w==",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "Jo5j2gsLpqG6UbPQ3qcv3iDEELC0lxFMCFX8A1yVN23Ng5cMkwEOqZc1hDcVbi8DvR69KwFF2mPG67UKg7Gh8Q==",
         "dependencies": {
-          "jcamp.FluentEmail.Core": "4.1.0"
+          "jcamp.FluentEmail.Core": "5.0.0"
         }
       },
       "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": {
@@ -185,11 +185,6 @@
         "dependencies": {
           "OpenTelemetry.Api.ProviderBuilderExtensions": "[1.21.0, 2.0.0)"
         }
-      },
-      "BouncyCastle.Cryptography": {
-        "type": "Transitive",
-        "resolved": "2.7.0",
-        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
       },
       "Humanizer": {
         "type": "Transitive",
@@ -980,6 +975,11 @@
           "System.Security.Cryptography.ProtectedData": "9.0.6"
         }
       },
+      "MimeKit.Core": {
+        "type": "Transitive",
+        "resolved": "5.0.0",
+        "contentHash": "0RLaVyex/BjUGqiw9xtGwzyCMaBcsu33Rth61bDCeVeQaaQK7tjcy4TA+nHKTqwUdp4OGd+gnhuq2fuR+c20qA=="
+      },
       "Mono.TextTemplating": {
         "type": "Transitive",
         "resolved": "3.0.0",
@@ -1179,7 +1179,7 @@
           "Newtonsoft.Json": "[13.0.4, )",
           "Newtonsoft.Json.Schema": "[4.0.2, )",
           "OneOf": "[3.0.271, )",
-          "jcamp.FluentEmail.Core": "[4.1.0, )"
+          "jcamp.FluentEmail.Core": "[5.0.0, )"
         }
       },
       "albuskavaliro.tempmaise.models": {
@@ -1187,11 +1187,11 @@
       },
       "MailKit": {
         "type": "CentralTransitive",
-        "requested": "[4.18.2, )",
-        "resolved": "4.18.2",
-        "contentHash": "ofqddpSbdrD00NqTD0ZyVfKvrl/ZZ70VFFEQ+DuR8r8CdbY3U02/sdb0CSQBNUqJifsXfVHIwRe1ToR2MvJJkw==",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "PG6hnsklTzd/iK9A6j03OxDOas9mh8zOBkbPzcsLmFOODE8Hw3HTy7HAKiJvVHXNpKc3/KMVG/4QvOAKCBbGhA==",
         "dependencies": {
-          "MimeKit": "4.18.2"
+          "MimeKit.Core": "5.0.0"
         }
       },
       "Microsoft.Build": {
@@ -1221,16 +1221,6 @@
         "requested": "[4.8.0, )",
         "resolved": "4.8.0",
         "contentHash": "p1dzpXano+DTet2/hQGb+J91QonETabPYmO5BdqpsWOPq2C3WsWbm1BICTNlWqL81EVGrRrjpQh9mRNX55ZKmQ=="
-      },
-      "MimeKit": {
-        "type": "CentralTransitive",
-        "requested": "[4.18.2, )",
-        "resolved": "4.18.2",
-        "contentHash": "aYnwCCq+ZgQIsnHSJd3TMeGqf/Rz/9jYEItXpOoG3E2REOCZtLishwBSDFl2wQ/W2SB5wBsvE38DgHZ0IEyz4Q==",
-        "dependencies": {
-          "BouncyCastle.Cryptography": "2.7.0",
-          "System.Security.Cryptography.Pkcs": "10.0.13"
-        }
       },
       "NuGet.Packaging": {
         "type": "CentralTransitive",
