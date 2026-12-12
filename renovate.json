@@ -12,7 +12,7 @@
     },
     {
       "groupName": "MailKit",
-      "matchPackageNames": ["MailKit", "MimeKit"]
+      "matchPackageNames": ["MailKit", "MimeKit*"]
     },
     {
       "groupName": "OpenTelemetry",

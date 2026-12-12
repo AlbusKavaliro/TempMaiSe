@@ -159,15 +159,10 @@ public class MailService : IMailService
         if (!string.IsNullOrWhiteSpace(templateData.PlainTextBodyTemplate))
         {
             IFluidTemplate plainTextFluidTemplate = _fluidParser.Parse(templateData.PlainTextBodyTemplate);
-            templateContext.EnterChildScope();
-            try
+            using (templateContext.EnterScope())
             {
                 _ = templateContext.SetValue(Constants.IsHtml, false);
                 plainTextBody = await plainTextFluidTemplate.RenderAsync(templateContext).ConfigureAwait(false);
-            }
-            finally
-            {
-                templateContext.ReleaseScope();
             }
         }
 
@@ -175,15 +170,10 @@ public class MailService : IMailService
         if (!string.IsNullOrWhiteSpace(templateData.HtmlBodyTemplate))
         {
             IFluidTemplate htmlFluidTemplate = _fluidParser.Parse(templateData.HtmlBodyTemplate);
-            templateContext.EnterChildScope();
-            try
+            using (templateContext.EnterScope())
             {
                 _ = templateContext.SetValue(Constants.IsHtml, true);
                 htmlBody = await htmlFluidTemplate.RenderAsync(templateContext, HtmlEncoder.Default).ConfigureAwait(false);
-            }
-            finally
-            {
-                templateContext.ReleaseScope();
             }
         }
 

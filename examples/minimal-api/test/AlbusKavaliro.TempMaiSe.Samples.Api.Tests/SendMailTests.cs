@@ -858,7 +858,7 @@ Please send me 1.000 $. My paypal is {{ email }}
                         }
                     });
 
-                    context.Partials.Add(new Partial
+                    context.Partials.Add(new PartialTemplate
                     {
                         Id = 666,
                         Key = "signature",
@@ -989,7 +989,7 @@ Please send me 1.000 $. My paypal is {{ email }}
                         }
                     });
 
-                    context.Partials.Add(new Partial
+                    context.Partials.Add(new PartialTemplate
                     {
                         Id = 420,
                         Key = "salutation",
@@ -1113,7 +1113,7 @@ Please send me 1.000 $. My paypal is {{ email }}
                         }
                     });
 
-                    context.Partials.Add(new Partial
+                    context.Partials.Add(new PartialTemplate
                     {
                         Id = 65535,
                         Key = "signature_with_company",
