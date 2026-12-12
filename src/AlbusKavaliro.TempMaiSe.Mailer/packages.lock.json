@@ -15,9 +15,9 @@
       },
       "jcamp.FluentEmail.Core": {
         "type": "Direct",
-        "requested": "[4.0.0, )",
-        "resolved": "4.0.0",
-        "contentHash": "iwRyGXCRCTtlPbJnq29lY56y3XqcHz4Z01yOlAXIQblOtkS/MYOCt6jp7RuJ8HyO60u1NFZcEQA9SjAJKVGuPw==",
+        "requested": "[4.1.0, )",
+        "resolved": "4.1.0",
+        "contentHash": "UpFo0mrf08fIOLGyoQ3te+PqNpmGE0RNxpRbCVQoDTRvmWwCQ6O5vNHxx5WRiuCgXeny7Wf8gkQ7/1/XEHJqgA==",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
         }
