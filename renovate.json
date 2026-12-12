@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "groupName": "dotnet",
+      "matchPackageNames": ["Microsoft.*", "System.*"]
+    },
+    {
+      "groupName": "FluentEmail",
+      "matchPackageNames": ["jcamp.FluentEmail.*"]
+    },
+    {
+      "groupName": "MailKit",
+      "matchPackageNames": ["MailKit", "MimeKit"]
+    },
+    {
+      "groupName": "OpenTelemetry",
+      "matchPackageNames": ["OpenTelemetry.*"]
+    },
+    {
+      "groupName": "xunit",
+      "matchPackageNames": ["xunit.*"]
+    },
+    {
+      "groupName": "github-actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "groupName": "npm",
+      "matchManagers": ["npm"]
+    }
+  ]
+}
