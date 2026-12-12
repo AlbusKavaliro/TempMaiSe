@@ -20,7 +20,7 @@ internal sealed class HasInlineImageBinaryExpression(Expression left, Expression
             return BooleanValue.False;
         }
 
-        return !inlineAttachments!.TryGetAttachmentByFileName(imageFileName.ToStringValue(), out InlineAttachmentWithId? _)
+        return !inlineAttachments!.TryGetAttachmentByFileName(imageFileName.ToStringValue(context), out InlineAttachmentWithId? _)
             ? BooleanValue.False
             : (FluidValue)BooleanValue.True;
     }

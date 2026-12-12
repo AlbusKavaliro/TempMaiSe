@@ -11,17 +11,17 @@ public static class PartialTag
 {
     public static async ValueTask<Completion> WriteToAsync(
         Expression value,
-        TextWriter writer,
+        IFluidOutput output,
         TextEncoder encoder,
         TemplateContext context)
     {
         ArgumentNullException.ThrowIfNull(value);
-        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(output);
         ArgumentNullException.ThrowIfNull(encoder);
         ArgumentNullException.ThrowIfNull(context);
 
         FluidValue fluidValue = await value.EvaluateAsync(context).ConfigureAwait(false);
-        string? fluidStringValue = fluidValue.ToStringValue();
+        string? fluidStringValue = fluidValue.ToStringValue(context);
         if (string.IsNullOrWhiteSpace(fluidStringValue))
         {
             return Completion.Normal;
@@ -41,11 +41,11 @@ public static class PartialTag
         MapInlineAttachments(context, partial.InlineAttachments);
 
         FluidParser fluidParser = serviceProvider.GetRequiredService<FluidParser>();
-        string partialTemplateString = context.GetValue(Constants.IsHtml) is BooleanValue isHtml && isHtml.ToBooleanValue()
+        string partialTemplateString = context.GetValue(Constants.IsHtml) is BooleanValue isHtml && isHtml.ToBooleanValue(context)
             ? partial.HtmlTemplate
             : partial.PlainTextTemplate;
         IFluidTemplate partialTemplate = fluidParser.Parse(partialTemplateString);
-        await partialTemplate.RenderAsync(writer, encoder, context).ConfigureAwait(false);
+        await partialTemplate.RenderAsync(output, encoder, context).ConfigureAwait(false);
 
         return Completion.Normal;
     }
