@@ -32,7 +32,7 @@ public static class PartialTag
             return Completion.Normal;
         }
 
-        if (await serviceProvider.GetRequiredService<IPartialRepository>().GetPartialAsync(fluidStringValue).ConfigureAwait(false) is not Partial partial)
+        if (await serviceProvider.GetRequiredService<IPartialRepository>().GetPartialAsync(fluidStringValue).ConfigureAwait(false) is not PartialTemplate partial)
         {
             throw new ArgumentException($"Partial '{value}' not found.");
         }

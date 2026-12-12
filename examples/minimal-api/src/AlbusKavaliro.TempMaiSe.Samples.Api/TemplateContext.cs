@@ -9,7 +9,7 @@ internal class TemplateContext(DbContextOptions<TemplateContext> options) : Iden
 {
     public virtual DbSet<Template> Templates { get; set; }
 
-    public virtual DbSet<Partial> Partials { get; set; }
+    public virtual DbSet<PartialTemplate> Partials { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
