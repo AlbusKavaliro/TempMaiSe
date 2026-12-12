@@ -4,11 +4,19 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      npm:
+        patterns:
+          - "*"
 
   - package-ecosystem: "docker"
     directory: "/.devcontainer"
@@ -25,12 +33,19 @@ updates:
     schedule:
       interval: "monthly"
     groups:
-      Microsoft:
+      # Microsoft.* and System.* packages are released together as part of
+      # the .NET servicing train (e.g. 10.0.x or 11.0.x), so group them.
+      dotnet:
         patterns:
           - "Microsoft.*"
+          - "System.*"
       FluentEmail:
         patterns:
           - "jcamp.FluentEmail.*"
+      MailKit:
+        patterns:
+          - "MailKit"
+          - "MimeKit"
       OpenTelemetry:
         patterns:
           - "OpenTelemetry.*"
