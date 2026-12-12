@@ -1285,7 +1285,7 @@
           "Newtonsoft.Json": "[13.0.4, )",
           "Newtonsoft.Json.Schema": "[4.0.2, )",
           "OneOf": "[3.0.271, )",
-          "jcamp.FluentEmail.Core": "[4.1.0, )"
+          "jcamp.FluentEmail.Core": "[4.1.1, )"
         }
       },
       "albuskavaliro.tempmaise.models": {
@@ -1310,9 +1310,9 @@
           "OpenTelemetry.Extensions.Hosting": "[1.21.0, )",
           "OpenTelemetry.Instrumentation.AspNetCore": "[1.21.0, )",
           "OpenTelemetry.Instrumentation.Http": "[1.21.0, )",
-          "jcamp.FluentEmail.Core": "[4.1.0, )",
-          "jcamp.FluentEmail.MailKit": "[4.1.0, )",
-          "jcamp.FluentEmail.Smtp": "[4.1.0, )"
+          "jcamp.FluentEmail.Core": "[4.1.1, )",
+          "jcamp.FluentEmail.MailKit": "[4.1.1, )",
+          "jcamp.FluentEmail.Smtp": "[4.1.1, )"
         }
       },
       "Fluid.Core": {
@@ -1327,27 +1327,27 @@
       },
       "jcamp.FluentEmail.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "UpFo0mrf08fIOLGyoQ3te+PqNpmGE0RNxpRbCVQoDTRvmWwCQ6O5vNHxx5WRiuCgXeny7Wf8gkQ7/1/XEHJqgA=="
+        "requested": "[4.1.1, )",
+        "resolved": "4.1.1",
+        "contentHash": "HT5GSnkwMmXe48PoGx9krJQIa47+NFCs+If5v5ZFrqoRHC0umLgJMCcFCSfLBBcUYBhm8118lop4H1pyD3O1ZA=="
       },
       "jcamp.FluentEmail.MailKit": {
         "type": "CentralTransitive",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "kWYZzCcpQou/ouKoOYgitRqXvlp28vALZWFE3Dv7ecut80W8wTB+U3/KIlnz9aO5/xJJF/PqRL5jDWAjuSX8qQ==",
+        "requested": "[4.1.1, )",
+        "resolved": "4.1.1",
+        "contentHash": "DpD/XLWa+ycz2J0/zHPSP8azf0QXxcv557UHJ+EbWNXeWnbAXj8/HpgWvXQPwvEB/XFxOATejOhO7mMdPrck2A==",
         "dependencies": {
           "MailKit": "4.18.2",
-          "jcamp.FluentEmail.Core": "4.1.0"
+          "jcamp.FluentEmail.Core": "4.1.1"
         }
       },
       "jcamp.FluentEmail.Smtp": {
         "type": "CentralTransitive",
-        "requested": "[4.1.0, )",
-        "resolved": "4.1.0",
-        "contentHash": "lbdVizwq15FIAV/7pcxSCC62o5e2a0j2t6938ZJRFTv+dAyzVUfM04/foICVcnQlOmhxClyoSIjTbFulOluf+w==",
+        "requested": "[4.1.1, )",
+        "resolved": "4.1.1",
+        "contentHash": "1eclkr4wLvLVrBOSrhWpiGxbnpDzMDWPZ2I/mQOat8M2Ln2lG+ErwB2r+jIhVmDmwKBwx9mGNCnSMJBdCnhG6A==",
         "dependencies": {
-          "jcamp.FluentEmail.Core": "4.1.0"
+          "jcamp.FluentEmail.Core": "4.1.1"
         }
       },
       "MailKit": {
