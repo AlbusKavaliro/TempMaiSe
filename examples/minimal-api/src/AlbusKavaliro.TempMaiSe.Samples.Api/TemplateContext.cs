@@ -5,11 +5,11 @@ using AlbusKavaliro.TempMaiSe.Models;
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public class TemplateContext(DbContextOptions<TemplateContext> options) : IdentityDbContext(options)
+internal class TemplateContext(DbContextOptions<TemplateContext> options) : IdentityDbContext(options)
 {
     public virtual DbSet<Template> Templates { get; set; }
 
-    public virtual DbSet<Partial> Partials { get; set; }
+    public virtual DbSet<PartialTemplate> Partials { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

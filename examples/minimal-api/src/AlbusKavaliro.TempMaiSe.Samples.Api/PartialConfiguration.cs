@@ -4,9 +4,9 @@ using AlbusKavaliro.TempMaiSe.Models;
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public class PartialConfiguration : IEntityTypeConfiguration<Partial>
+internal class PartialConfiguration : IEntityTypeConfiguration<PartialTemplate>
 {
-    public void Configure(EntityTypeBuilder<Partial> builder)
+    public void Configure(EntityTypeBuilder<PartialTemplate> builder)
     {
         ArgumentNullException.ThrowIfNull(builder);
 
