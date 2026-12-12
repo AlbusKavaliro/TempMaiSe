@@ -5,7 +5,7 @@ using AlbusKavaliro.TempMaiSe.Models;
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public class TemplateContext(DbContextOptions<TemplateContext> options) : IdentityDbContext(options)
+internal class TemplateContext(DbContextOptions<TemplateContext> options) : IdentityDbContext(options)
 {
     public virtual DbSet<Template> Templates { get; set; }
 

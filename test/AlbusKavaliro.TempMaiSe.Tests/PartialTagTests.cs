@@ -17,7 +17,7 @@ public class PartialTagTests
     {
         // Arrange
         LiteralExpression value = new(StringValue.Create(""));
-        await using StringWriter writer = new();
+        using StringWriter writer = new();
         using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
 
         // Act
@@ -32,7 +32,7 @@ public class PartialTagTests
     {
         // Arrange
         LiteralExpression value = new(StringValue.Create(""));
-        await using StringWriter writer = new();
+        using StringWriter writer = new();
         using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
         TemplateContext context = new();
 
@@ -48,7 +48,7 @@ public class PartialTagTests
     {
         // Arrange
         LiteralExpression value = new(StringValue.Create("I_DONT_EXIST"));
-        await using StringWriter writer = new();
+        using StringWriter writer = new();
         using TextWriterFluidOutput output = new(writer, bufferSize: 1024, leaveOpen: true);
         Mock<IPartialRepository> partialRepository = new();
         Mock<IServiceProvider> serviceProvider = new();

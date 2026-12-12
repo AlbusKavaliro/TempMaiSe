@@ -3,7 +3,7 @@ using AlbusKavaliro.TempMaiSe.Models;
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public class PartialRepository : IPartialRepository
+internal class PartialRepository : IPartialRepository
 {
     private readonly TemplateContext _context;
 

@@ -1,6 +1,6 @@
 namespace AlbusKavaliro.TempMaiSe.Tests;
 
-public static class StreamExtensions
+internal static class StreamExtensions
 {
     public static bool EqualsBuffer(this Stream stream, byte[] data)
     {
@@ -13,7 +13,7 @@ public static class StreamExtensions
         }
 
         byte[] buffer = new byte[stream.Length];
-        stream.Read(buffer, 0, buffer.Length);
+        stream.ReadExactly(buffer, 0, buffer.Length);
         return buffer.SequenceEqual(data);
     }
 }
