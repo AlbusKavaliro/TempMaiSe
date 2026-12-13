@@ -82,7 +82,7 @@ public class DataParserTests
         ParseResult mailInformationOrError = await _parser.ParseAsync(jsonSchema, data, TestContext.Current.CancellationToken).ConfigureAwait(true);
 
         // Assert
-        Assert.False(mailInformationOrError.Evaluate(out MailInformation? mailInformation, out List<ValidationError>? errors));
+        Assert.False(mailInformationOrError.Evaluate(out MailInformation? mailInformation, out IReadOnlyList<ValidationError>? errors));
         Assert.NotNull(errors);
         Assert.Single(errors);
     }
@@ -139,7 +139,7 @@ public class DataParserTests
         ParseResult mailInformationOrError = await _parser.ParseAsync(jsonSchema, data, TestContext.Current.CancellationToken).ConfigureAwait(true);
 
         // Assert
-        Assert.True(mailInformationOrError.Evaluate(out MailInformation? mailInformation, out List<ValidationError>? errors));
+        Assert.True(mailInformationOrError.Evaluate(out MailInformation? mailInformation, out IReadOnlyList<ValidationError>? errors));
         Assert.NotNull(mailInformation);
         Assert.Null(errors);   
         Assert.Equal("dummy@example.org", mailInformation.From);

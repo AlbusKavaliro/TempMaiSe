@@ -1,9 +1,11 @@
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api.Tests;
 
+[SuppressMessage("Design", "CA1515:Consider making public types internal", Justification = "xUnit class fixtures must be public to be consumed by public test classes.")]
 public class CustomWebApplicationFactory<TProgram>
     : WebApplicationFactory<TProgram> where TProgram : class
 {

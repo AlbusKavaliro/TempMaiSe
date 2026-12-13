@@ -19,24 +19,39 @@ public interface IDataParser
     Task<ParseResult> ParseAsync(string jsonSchema, Stream data, CancellationToken cancellationToken = default);
 }
 
-public readonly union ParseResult(MailInformation, List<ValidationError>)
+public readonly union ParseResult(MailInformation, IReadOnlyList<ValidationError>) : IEquatable<ParseResult>
 {
-    public bool Evaluate([NotNullWhen(true)] out MailInformation? mailInformation, [NotNullWhen(false)] out List<ValidationError>? validationErrors)
+    /// <inheritdoc />
+    public override bool Equals(object? obj) => obj is ParseResult other && Equals(other);
+
+    /// <summary>
+    /// Determines whether this parse result is equal to <paramref name="other"/>.
+    /// </summary>
+    public bool Equals(ParseResult other) => Equals(Value, other.Value);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => Value?.GetHashCode() ?? 0;
+
+    public static bool operator ==(ParseResult left, ParseResult right) => left.Equals(right);
+
+    public static bool operator !=(ParseResult left, ParseResult right) => !left.Equals(right);
+
+    public bool Evaluate([NotNullWhen(true)] out MailInformation? mailInformation, [NotNullWhen(false)] out IReadOnlyList<ValidationError>? validationErrors)
     {
-        if (this is MailInformation mi)
+        switch (Value)
         {
-            mailInformation = mi;
-            validationErrors = null;
-            return true;
-        }
+            case MailInformation mi:
+                mailInformation = mi;
+                validationErrors = null;
+                return true;
 
-        if (this is List<ValidationError> ve)
-        {
-            mailInformation = null;
-            validationErrors = ve;
-            return false;
-        }
+            case IReadOnlyList<ValidationError> ve:
+                mailInformation = null;
+                validationErrors = ve;
+                return false;
 
-        throw new InvalidOperationException("Unexpected parse result type.");
+            default:
+                throw new InvalidOperationException("Unexpected parse result type.");
+        }
     }
 }

@@ -45,7 +45,7 @@ updates:
       MailKit:
         patterns:
           - "MailKit"
-          - "MimeKit"
+          - "MimeKit*"
       OpenTelemetry:
         patterns:
           - "OpenTelemetry.*"

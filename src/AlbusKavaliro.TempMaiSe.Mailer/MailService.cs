@@ -74,7 +74,7 @@ public class MailService : IMailService
         TemplateData templateData = template.Data;
 
         ParseResult parseResult = await _dataParser.ParseAsync(templateData.JsonSchema, data, cancellationToken).ConfigureAwait(false);
-        if (!parseResult.Evaluate(out MailInformation? mailInformation, out List<ValidationError>? validationErrors))
+        if (!parseResult.Evaluate(out MailInformation? mailInformation, out IReadOnlyList<ValidationError>? validationErrors))
         {
             return validationErrors;
         }
@@ -157,15 +157,10 @@ public class MailService : IMailService
         if (!string.IsNullOrWhiteSpace(templateData.PlainTextBodyTemplate))
         {
             IFluidTemplate plainTextFluidTemplate = _fluidParser.Parse(templateData.PlainTextBodyTemplate);
-            templateContext.EnterChildScope();
-            try
+            using (templateContext.EnterScope())
             {
                 _ = templateContext.SetValue(Constants.IsHtml, false);
                 plainTextBody = await plainTextFluidTemplate.RenderAsync(templateContext).ConfigureAwait(false);
-            }
-            finally
-            {
-                templateContext.ReleaseScope();
             }
         }
 
@@ -173,15 +168,10 @@ public class MailService : IMailService
         if (!string.IsNullOrWhiteSpace(templateData.HtmlBodyTemplate))
         {
             IFluidTemplate htmlFluidTemplate = _fluidParser.Parse(templateData.HtmlBodyTemplate);
-            templateContext.EnterChildScope();
-            try
+            using (templateContext.EnterScope())
             {
                 _ = templateContext.SetValue(Constants.IsHtml, true);
                 htmlBody = await htmlFluidTemplate.RenderAsync(templateContext, HtmlEncoder.Default).ConfigureAwait(false);
-            }
-            finally
-            {
-                templateContext.ReleaseScope();
             }
         }
 
