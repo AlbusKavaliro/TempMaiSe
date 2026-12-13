@@ -26,4 +26,20 @@ public interface IMailService
 
 public readonly struct NotFound;
 
-public readonly union SendMailResult(SendResponse, NotFound, List<ValidationError>);
+public readonly union SendMailResult(SendResponse, NotFound, IReadOnlyList<ValidationError>) : IEquatable<SendMailResult>
+{
+    /// <inheritdoc />
+    public override bool Equals(object? obj) => obj is SendMailResult other && Equals(other);
+
+    /// <summary>
+    /// Determines whether this send result is equal to <paramref name="other"/>.
+    /// </summary>
+    public bool Equals(SendMailResult other) => Equals(Value, other.Value);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => Value?.GetHashCode() ?? 0;
+
+    public static bool operator ==(SendMailResult left, SendMailResult right) => left.Equals(right);
+
+    public static bool operator !=(SendMailResult left, SendMailResult right) => !left.Equals(right);
+}

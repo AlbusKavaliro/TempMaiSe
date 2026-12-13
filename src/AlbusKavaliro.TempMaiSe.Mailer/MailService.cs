@@ -74,7 +74,7 @@ public class MailService : IMailService
         TemplateData templateData = template.Data;
 
         ParseResult parseResult = await _dataParser.ParseAsync(templateData.JsonSchema, data, cancellationToken).ConfigureAwait(false);
-        if (!parseResult.Evaluate(out MailInformation? mailInformation, out List<ValidationError>? validationErrors))
+        if (!parseResult.Evaluate(out MailInformation? mailInformation, out IReadOnlyList<ValidationError>? validationErrors))
         {
             return validationErrors;
         }

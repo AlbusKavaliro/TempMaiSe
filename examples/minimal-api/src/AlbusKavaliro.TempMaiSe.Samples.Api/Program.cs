@@ -93,7 +93,7 @@ app.MapRazorPages();
 
 app.MapPost("/send/{id}", async (int id, Stream data, IMailService mailService, CancellationToken cancellationToken) =>
 {
-    static IDictionary<string, string[]> ConvertValidationErrorsToValidationProblem(List<ValidationError> validationErrors)
+    static IDictionary<string, string[]> ConvertValidationErrorsToValidationProblem(IEnumerable<ValidationError> validationErrors)
     {
         return validationErrors
             .GroupBy(error => error.Path)
@@ -109,7 +109,7 @@ app.MapPost("/send/{id}", async (int id, Stream data, IMailService mailService, 
     {
         SendResponse sent => Results.Ok(sent),
         NotFound notFound => Results.NotFound(),
-        List<ValidationError> validationErrors => Results.ValidationProblem(ConvertValidationErrorsToValidationProblem(validationErrors)),
+        IReadOnlyList<ValidationError> validationErrors => Results.ValidationProblem(ConvertValidationErrorsToValidationProblem(validationErrors)),
         _ => Results.StatusCode(StatusCodes.Status500InternalServerError)
     };
 });
