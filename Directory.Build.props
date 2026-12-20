@@ -18,8 +18,8 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <RepositoryBranch>main</RepositoryBranch>
-    <RepositoryCommit>e024b064ef5ac0aad3ac258e23d0ac4868350541</RepositoryCommit>
-    <Version>4.0.0-beta.1</Version>
+    <RepositoryCommit>1a6689b2ed7174513e7608864f9051ac17b1ecfc</RepositoryCommit>
+    <Version>4.0.0-beta.2</Version>
   </PropertyGroup>
 
   <PropertyGroup>
