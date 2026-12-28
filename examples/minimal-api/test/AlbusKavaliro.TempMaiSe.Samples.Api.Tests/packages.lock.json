@@ -489,8 +489,8 @@
       "albuskavaliro.tempmaise.mailer": {
         "type": "Project",
         "dependencies": {
-          "AlbusKavaliro.TempMaiSe.Models": "[3.2.0-beta.2, )",
-          "Fluid.Core": "[3.0.1, )",
+          "AlbusKavaliro.TempMaiSe.Models": "[4.0.0, )",
+          "Fluid.Core": "[3.0.2, )",
           "Microsoft.FeatureManagement": "[4.8.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
           "Newtonsoft.Json.Schema": "[4.0.2, )",
@@ -503,8 +503,8 @@
       "albuskavaliro.tempmaise.samples.api": {
         "type": "Project",
         "dependencies": {
-          "AlbusKavaliro.TempMaiSe.Mailer": "[3.2.0-beta.2, )",
-          "Fluid.Core": "[3.0.1, )",
+          "AlbusKavaliro.TempMaiSe.Mailer": "[4.0.0, )",
+          "Fluid.Core": "[3.0.2, )",
           "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": "[11.0.1, )",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "[11.0.1, )",
           "Microsoft.EntityFrameworkCore": "[11.0.1, )",
@@ -525,9 +525,9 @@
       },
       "Fluid.Core": {
         "type": "CentralTransitive",
-        "requested": "[3.0.1, )",
-        "resolved": "3.0.1",
-        "contentHash": "x5knMz0M5stAbae8GEeXnxgBvj48Eza4J1VPo3jCKI5hohcYokuNY4vUXCAu7cK/W8RA5GPIe5aLew8b+6CmrQ==",
+        "requested": "[3.0.2, )",
+        "resolved": "3.0.2",
+        "contentHash": "DCK0pempDQFVSRenQ7ZqT4EznvpjLqO928zhG+BV0spQE9j4SHDmKxdAAChpl5Q/WDn41ahspvij33GZ34mEEw==",
         "dependencies": {
           "Parlot": "2.5.1"
         }
