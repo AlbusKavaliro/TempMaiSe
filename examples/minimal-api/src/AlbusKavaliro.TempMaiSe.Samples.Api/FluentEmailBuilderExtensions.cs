@@ -2,7 +2,7 @@
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public static class FluentEmailBuilderExtensions
+internal static class FluentEmailBuilderExtensions
 {
     private const string Smtp = nameof(Smtp);
     private const string MailKit = nameof(MailKit);

@@ -16,9 +16,9 @@ public class FluidMailParser : FluidParser
                          Primary.Then(x => new { Expression = x, Assignments = (IReadOnlyList<AssignStatement>)[] })
                          ).ElseError("Invalid 'partial' tag");
 
-        RegisterParserTag("partial", partialExpression, async (partialStatement, writer, encoder, context) =>
+        RegisterParserTag("partial", partialExpression, async (partialStatement, output, encoder, context) =>
         {
-            return await PartialTag.WriteToAsync(partialStatement.Expression, writer, encoder, context).ConfigureAwait(false);
+            return await PartialTag.WriteToAsync(partialStatement.Expression, output, encoder, context).ConfigureAwait(false);
         });
     }
 }

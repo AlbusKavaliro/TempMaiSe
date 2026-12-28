@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using Fluid;
 using Fluid.Ast;
 using Fluid.Values;
 
@@ -6,10 +7,10 @@ namespace AlbusKavaliro.TempMaiSe.Mailer;
 
 internal static class InlineImageTag
 {
-    public static async ValueTask<Completion> WriteToAsync(Expression value, TextWriter writer, TextEncoder encoder, Fluid.TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync(Expression value, IFluidOutput output, TextEncoder encoder, Fluid.TemplateContext context)
     {
         ArgumentNullException.ThrowIfNull(value);
-        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(output);
         ArgumentNullException.ThrowIfNull(encoder);
         ArgumentNullException.ThrowIfNull(context);
 
@@ -19,12 +20,12 @@ internal static class InlineImageTag
         }
 
         FluidValue fluidValue = await value.EvaluateAsync(context).ConfigureAwait(false);
-        if (!inlineAttachments!.TryGetAttachmentByFileName(fluidValue.ToStringValue(), out InlineAttachmentWithId? attachment))
+        if (!inlineAttachments!.TryGetAttachmentByFileName(fluidValue.ToStringValue(context), out InlineAttachmentWithId? attachment))
         {
             return Completion.Normal;
         }
 
-        await writer.WriteAsync($"cid:{attachment.Id}").ConfigureAwait(false);
+        output.Write($"cid:{attachment.Id}");
         return Completion.Normal;
     }
 }

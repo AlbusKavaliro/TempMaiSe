@@ -41,9 +41,14 @@ jobs:
         run: npm clean-install
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
         run: npm audit signatures
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: hangy
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUGET_TOKEN: ${{ secrets.NUGET_ORG_API_KEY }}
+          NUGET_TOKEN: ${{steps.login.outputs.NUGET_API_KEY}}
           CI_COMMIT_SHA: ${{ github.sha }}
         run: npx semantic-release

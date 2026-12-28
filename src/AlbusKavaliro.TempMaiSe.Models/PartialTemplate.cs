@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 
 namespace AlbusKavaliro.TempMaiSe.Models;
 
-public class Partial
+public class PartialTemplate
 {
     public required int Id { get; set; }
 

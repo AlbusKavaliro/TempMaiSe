@@ -2,7 +2,7 @@
 
 namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 
-public static class DbContextOptionsBuilderExtensions
+internal static class DbContextOptionsBuilderExtensions
 {
     public static IServiceCollection AddTemplateContext(this IServiceCollection services, ConfigurationManager config)
     {

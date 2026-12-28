@@ -12,7 +12,7 @@ namespace AlbusKavaliro.TempMaiSe.Samples.Api;
 /// <summary>
 /// Provides extension methods for configuring OpenTelemetry tracing and metrics in a <see cref="WebApplicationBuilder"/>.
 /// </summary>
-public static class OpenTelemetryExtensions
+internal static class OpenTelemetryExtensions
 {
     /// <summary>
     /// Adds OpenTelemetry tracing and metrics configuration to the <see cref="WebApplicationBuilder"/>.
