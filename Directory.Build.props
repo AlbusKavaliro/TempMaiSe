@@ -18,7 +18,7 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <RepositoryBranch>main</RepositoryBranch>
-    <RepositoryCommit>8c77d69a83c2d3cc3b064a0f85d3ada0846fc61a</RepositoryCommit>
+    <RepositoryCommit>89ae12f11518ec0b1736f9c8adfd7c822dc9dd1c</RepositoryCommit>
     <Version>4.0.0</Version>
   </PropertyGroup>
 
